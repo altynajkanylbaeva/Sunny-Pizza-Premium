@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunny Pizza Premium</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd000,#ffb300);
+min-height:100vh;
+padding:30px;
+color:#222;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+}
+
+header{
+text-align:center;
+margin-bottom:40px;
+}
+
+header h1{
+font-size:54px;
+color:white;
+text-shadow:2px 4px 10px rgba(0,0,0,0.2);
+margin-bottom:10px;
+}
+
+header p{
+font-size:20px;
+color:white;
+}
+
+.section-title{
+font-size:32px;
+margin:35px 0 20px;
+font-weight:bold;
+color:white;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:22px;
+box-shadow:0 12px 25px rgba(0,0,0,0.12);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:16px;
+margin-bottom:15px;
+}
+
+.card h2{
+margin-bottom:10px;
+font-size:24px;
+}
+
+.card p{
+color:#666;
+margin-bottom:15px;
+min-height:45px;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#ff9900;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:13px;
+border:none;
+background:#ffb300;
+font-size:16px;
+font-weight:bold;
+border-radius:14px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff9900;
+color:white;
+}
+
+.checkout{
+margin-top:50px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+.cart-items{
+max-height:350px;
+overflow:auto;
+padding-right:10px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #eee;
+font-size:17px;
+}
+
+.summary{
+background:#fff8dc;
+padding:25px;
+border-radius:20px;
+}
+
+.summary h2{
+margin-bottom:20px;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+font-size:18px;
+}
+
+.total{
+font-size:28px;
+font-weight:bold;
+color:#ff9900;
+margin-top:20px;
+}
+
+input, select{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:15px;
+}
+
+.order-btn{
+margin-top:20px;
+background:#28a745;
+color:white;
+font-size:18px;
+padding:15px;
+}
+
+.order-btn:hover{
+background:#218838;
+}
+
+@media(max-width:900px){
+.checkout{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>🍕 Sunny Pizza Premium</h1>
+<p>Реалистичные цены и вкусное меню</p>
+</header>
+
+<div class="section-title">🍕 Пицца</div>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143">
+<h2>Маргарита</h2>
+<p>Томаты, сыр моцарелла</p>
+<div class="price">3490 ₸</div>
+<button onclick="addToCart('Маргарита',3490)">Добавить</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65">
+<h2>Пепперони</h2>
+<p>Острая колбаса и сыр</p>
+<div class="price">4290 ₸</div>
+<button onclick="addToCart('Пепперони',4290)">Добавить</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+<h2>4 Сыра</h2>
+<p>Четыре вида сыра</p>
+<div class="price">4990 ₸</div>
+<button onclick="addToCart('4 Сыра',4990)">Добавить</button>
+</div>
+
+</div>
+
+<div class="section-title">🍟 Закуски</div>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576107232684-1279f390859f">
+<h2>Картофель Фри</h2>
+<p>Хрустящий картофель</p>
+<div class="price">1490 ₸</div>
+<button onclick="addToCart('Картофель Фри',1490)">Добавить</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280">
+<h2>Сырные палочки</h2>
+<p>Тянущийся сыр внутри</p>
+<div class="price">1990 ₸</div>
+<button onclick="addToCart('Сырные палочки',1990)">Добавить</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92">
+<h2>Куриные наггетсы</h2>
+<p>6 штук с соусом</p>
+<div class="price">2190 ₸</div>
+<button onclick="addToCart('Наггетсы',2190)">Добавить</button>
+</div>
+
+</div>
+
+<div class="checkout">
+
+<div>
+<h2>🛒 Ваш заказ</h2>
+<div class="cart-items" id="cart-list"></div>
+</div>
+
+<div class="summary">
+
+<h2>📋 Оформление заказа</h2>
+
+<input type="text" placeholder="Ваше имя">
+<input type="text" placeholder="Телефон">
+<input type="text" placeholder="Адрес доставки">
+
+<select>
+<option>Оплата картой</option>
+<option>Наличными курьеру</option>
+<option>Kaspi QR</option>
+</select>
+
+<div class="line">
+<span>Доставка:</span>
+<span>990 ₸</span>
+</div>
+
+<div class="line">
+<span>Скидка:</span>
+<span>-0 ₸</span>
+</div>
+
+<div class="total">
+Итого: <span id="total">990</span> ₸
+</div>
+
+<button class="order-btn" onclick="orderNow()">Оформить заказ</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+let cart = [];
+let subtotal = 0;
+let delivery = 990;
+
+function addToCart(name,price){
+cart.push({name,price});
+subtotal += price;
+renderCart();
+}
+
+function renderCart(){
+let list = document.getElementById("cart-list");
+list.innerHTML = "";
+
+cart.forEach(item=>{
+list.innerHTML += `
+<div class="cart-item">
+<span>${item.name}</span>
+<span>${item.price} ₸</span>
+</div>
+`;
+});
+
+document.getElementById("total").innerText = subtotal + delivery;
+}
+
+function orderNow(){
+if(cart.length == 0){
+alert("Корзина пустая!");
+return;
+}
+
+alert("Спасибо за заказ! Курьер уже в пути 🍕");
+cart = [];
+subtotal = 0;
+renderCart();
+}
+</script>
+
+</body>
+</html>
